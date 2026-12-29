@@ -1,1 +1,110 @@
-
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17151a">
+<title>Privát — Felnőtt hirdetések</title>
+<style>
+:root{--bg:#111014;--panel:#1b1920;--panel2:#24212a;--text:#f4f0f5;--muted:#aaa3b0;--accent:#e34c83;--line:#35303b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+header{background:#19161d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:22px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--accent)}
+nav{display:flex;gap:18px;color:#d4ced8;font-size:14px}nav a:hover{color:white}
+.top .spacer{flex:1}.pill{border:1px solid #55404b;border-radius:22px;padding:8px 14px;color:#ffd9e7}
+main{max-width:1180px;margin:26px auto;padding:0 20px}
+.hero{background:linear-gradient(115deg,#34202e,#201b29 58%,#29202a);border:1px solid #49303e;border-radius:16px;padding:26px;margin-bottom:22px}
+.hero h1{margin:0 0 7px;font-size:clamp(23px,4vw,34px)}.hero p{margin:0;color:#d2c5d0}
+.filters{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr auto;gap:10px;margin:18px 0 22px}
+input,select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px 12px;min-width:0}
+input::placeholder{color:#8e8793}button{border:0;border-radius:9px;background:var(--accent);color:white;padding:11px 16px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}button.secondary{background:var(--panel2);border:1px solid var(--line);color:#eee}
+.toolbar{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--muted);font-size:13px}.toolbar strong{color:var(--text)}.toolbar .spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}
+.photo{height:245px;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.photo:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 33%,rgba(255,220,207,.85) 0 12%,transparent 12.5%),radial-gradient(ellipse at 50% 83%,rgba(20,15,23,.9) 0 35%,transparent 35.5%),linear-gradient(110deg,transparent 35%,rgba(255,255,255,.12),transparent 65%);filter:blur(1px)}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.4),transparent 45%)}
+.photo.blurred:before{filter:blur(17px) saturate(.8);transform:scale(1.15)}
+.photo.blurred:after{backdrop-filter:blur(9px);background:rgba(15,12,18,.15)}
+.photo .tag{position:absolute;z-index:1;top:12px;left:12px;background:#17131bbd;border:1px solid #ffffff35;padding:5px 9px;border-radius:20px;font-size:11px}
+.photo .heart{position:absolute;z-index:2;right:11px;top:10px;background:#17131bbd;border:1px solid #ffffff35;border-radius:50%;width:36px;height:36px;padding:0;font-size:18px}
+.photo .blur-toggle{position:absolute;z-index:2;bottom:12px;right:12px;background:#17131bdc;border:1px solid #ffffff40;padding:7px 10px;font-size:12px}
+.info{padding:14px}.name-row{display:flex;align-items:baseline;gap:8px}.name{font-size:18px;font-weight:800}.age{color:var(--muted)}.online{margin-left:auto;color:#7ce0a4;font-size:11px}
+.meta{color:var(--muted);font-size:13px;margin:5px 0 10px}.desc{color:#d8d1dc;font-size:13px;min-height:37px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0}.chip{font-size:11px;padding:4px 8px;border-radius:20px;background:#2c2732;color:#d7cbd8}
+.card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:11px;margin-top:10px}.price{font-weight:800}.details{font-size:12px;padding:8px 12px}
+.empty{display:none;text-align:center;padding:45px;color:var(--muted);background:var(--panel);border-radius:12px}
+.notice{color:#928a98;font-size:12px;margin:25px 0 40px;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:460px;width:100%;padding:22px}.modal-box h2{margin-top:0}.close{float:right;background:var(--panel2);padding:5px 10px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters button{grid-column:span 2}}
+@media(max-width:560px){.top{padding:12px 15px;gap:12px}.logo{font-size:22px}nav{display:none}.top .pill{font-size:12px;padding:7px 10px}main{padding:0 13px;margin:16px auto}.hero{padding:19px}.grid{grid-template-columns:1fr;gap:13px}.photo{height:270px}.filters{grid-template-columns:1fr 1fr;gap:8px}.filters input{grid-column:span 2}.toolbar{flex-wrap:wrap}.toolbar .spacer{display:none}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <a class="logo" href="#">privát<span>.</span></a>
+  <nav><a href="#listings">Hirdetések</a><a href="#info">Információ</a></nav>
+  <div class="spacer"></div><a class="pill" href="#listings">Hirdetés feladása</a>
+</div></header>
+<main>
+<section class="hero">
+  <h1>Találd meg, akit keresel</h1>
+  <p>Felnőtteknek szóló, fiktív bemutató katalógus. Minden profil és adat minta.</p>
+</section>
+<section class="filters" aria-label="Keresési szűrők">
+  <input id="q" type="search" placeholder="Keresés név vagy leírás alapján…" aria-label="Keresés">
+  <select id="city" aria-label="Város"><option value="">Minden város</option><option>Budapest</option><option>Szeged</option><option>Debrecen</option><option>Győr</option><option>Pécs</option></select>
+  <select id="kind" aria-label="Kategória"><option value="">Minden kategória</option><option value="kísérő">Kísérő</option><option value="masszázs">Masszázs</option><option value="társaság">Társaság</option></select>
+  <select id="sort" aria-label="Rendezés"><option value="new">Legújabbak</option><option value="price">Ár szerint növekvő</option><option value="age">Életkor szerint</option></select>
+  <button id="reset">Szűrők törlése</button>
+</section>
+<div class="toolbar"><strong id="count">6 hirdetés</strong><span>•</span><span>Csak 18 éven felülieknek</span><div class="spacer"></div><label><input id="showAll" type="checkbox" style="width:auto;vertical-align:middle"> Képek elmosásának feloldása</label></div>
+<section class="grid" id="listings" aria-live="polite">
+<article class="card" data-name="anna" data-city="Budapest" data-kind="kísérő" data-age="26" data-price="30000" data-date="6" data-desc="Elegáns, barátságos, diszkrét találkozók.">
+ <div class="photo blurred" style="--c1:#8d5367;--c2:#30263b"><span class="tag">ÚJ</span><button class="heart" aria-label="Kedvencekhez adás">♡</button><button class="blur-toggle">Kép megtekintése</button></div>
+ <div class="info"><div class="name-row"><span class="name">Anna</span><span class="age">26</span><span class="online">● Elérhető</span></div><div class="meta">Budapest · Belváros</div><div class="desc">Elegáns, barátságos, diszkrét találkozók.</div><div class="chips"><span class="chip">Kísérő</span><span class="chip">Magyar</span><span class="chip">Angol</span></div><div class="card-foot"><span class="price">30 000 Ft-tól</span><button class="details">Részletek</button></div></div>
+</article>
+<article class="card" data-name="lilla" data-city="Szeged" data-kind="masszázs" data-age="29" data-price="22000" data-date="5" data-desc="Nyugodt környezet, relaxáló masszázs.">
+ <div class="photo blurred" style="--c1:#b77d69;--c2:#493346"><span class="tag">Ellenőrzött minta</span><button class="heart" aria-label="Kedvencekhez adás">♡</button><button class="blur-toggle">Kép megtekintése</button></div>
+ <div class="info"><div class="name-row"><span class="name">Lilla</span><span class="age">29</span><span class="online">● Elérhető</span></div><div class="meta">Szeged · Belváros</div><div class="desc">Nyugodt környezet, relaxáló masszázs.</div><div class="chips"><span class="chip">Masszázs</span><span class="chip">Wellness</span></div><div class="card-foot"><span class="price">22 000 Ft-tól</span><button class="details">Részletek</button></div></div>
+</article>
+<article class="card" data-name="nora" data-city="Debrecen" data-kind="társaság" data-age="31" data-price="35000" data-date="4" data-desc="Kulturált társaság rendezvényekre és programokra.">
+ <div class="photo blurred" style="--c1:#6c748e;--c2:#30283b"><button class="heart" aria-label="Kedvencekhez adás">♡</button><button class="blur-toggle">Kép megtekintése</button></div>
+ <div class="info"><div class="name-row"><span class="name">Nóra</span><span class="age">31</span></div><div class="meta">Debrecen · Nagyerdő</div><div class="desc">Kulturált társaság rendezvényekre és programokra.</div><div class="chips"><span class="chip">Társaság</span><span class="chip">Magyar</span></div><div class="card-foot"><span class="price">35 000 Ft-tól</span><button class="details">Részletek</button></div></div>
+</article>
+<article class="card" data-name="emma" data-city="Budapest" data-kind="kísérő" data-age="24" data-price="28000" data-date="3" data-desc="Vidám személyiség, kellemes beszélgetés.">
+ <div class="photo blurred" style="--c1:#a45f7e;--c2:#352c4c"><button class="heart" aria-label="Kedvencekhez adás">♡</button><button class="blur-toggle">Kép megtekintése</button></div>
+ <div class="info"><div class="name-row"><span class="name">Emma</span><span class="age">24</span><span class="online">● Elérhető</span></div><div class="meta">Budapest · XIII. kerület</div><div class="desc">Vidám személyiség, kellemes beszélgetés.</div><div class="chips"><span class="chip">Kísérő</span><span class="chip">Angol</span></div><div class="card-foot"><span class="price">28 000 Ft-tól</span><button class="details">Részletek</button></div></div>
+</article>
+<article class="card" data-name="kata" data-city="Győr" data-kind="masszázs" data-age="34" data-price="25000" data-date="2" data-desc="Kikapcsolódás és feltöltődés kellemes térben.">
+ <div class="photo blurred" style="--c1:#8a7767;--c2:#35364b"><button class="heart" aria-label="Kedvencekhez adás">♡</button><button class="blur-toggle">Kép megtekintése</button></div>
+ <div class="info"><div class="name-row"><span class="name">Kata</span><span class="age">34</span></div><div class="meta">Győr · Belváros</div><div class="desc">Kikapcsolódás és feltöltődés kellemes térben.</div><div class="chips"><span class="chip">Masszázs</span><span class="chip">Wellness</span></div><div class="card-foot"><span class="price">25 000 Ft-tól</span><button class="details">Részletek</button></div></div>
+</article>
+<article class="card" data-name="zsofi" data-city="Pécs" data-kind="társaság" data-age="27" data-price="32000" data-date="1" data-desc="Közös városi programok, beszélgetés, társaság.">
+ <div class="photo blurred" style="--c1:#a66b62;--c2:#39304a"><button class="heart" aria-label="Kedvencekhez adás">♡</button><button class="blur-toggle">Kép megtekintése</button></div>
+ <div class="info"><div class="name-row"><span class="name">Zsófi</span><span class="age">27</span></div><div class="meta">Pécs · Belváros</div><div class="desc">Közös városi programok, beszélgetés, társaság.</div><div class="chips"><span class="chip">Társaság</span><span class="chip">Magyar</span></div><div class="card-foot"><span class="price">32 000 Ft-tól</span><button class="details">Részletek</button></div></div>
+</article>
+</section>
+<div class="empty" id="empty">Nincs a keresésnek megfelelő hirdetés.</div>
+<p class="notice" id="info">Bemutató sablon — a profilok, árak és elérhetőségek kitalált adatok. A képek helyén absztrakt, elmosott illusztrációk vannak. 18+.</p>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="close" id="close">Bezárás</button><h2 id="modalTitle">Profil részletei</h2><p id="modalText"></p><p style="color:var(--muted);font-size:12px">Ez egy statikus demóoldal: nincs valódi kapcsolatfelvétel vagy adatküldés.</p></div></div>
+<script>
+const cards=[...document.querySelectorAll('.card')],q=document.querySelector('#q'),city=document.querySelector('#city'),kind=document.querySelector('#kind'),sort=document.querySelector('#sort'),count=document.querySelector('#count'),empty=document.querySelector('#empty'),showAll=document.querySelector('#showAll');
+function update(){let visible=cards.filter(c=>{let s=(c.dataset.name+' '+c.dataset.desc+' '+c.dataset.city).toLocaleLowerCase('hu');return s.includes(q.value.toLocaleLowerCase('hu'))&&(!city.value||c.dataset.city===city.value)&&(!kind.value||c.dataset.kind===kind.value)});visible.sort((a,b)=>sort.value==='price'?+a.dataset.price- +b.dataset.price:sort.value==='age'?+a.dataset.age- +b.dataset.age:+b.dataset.date- +a.dataset.date);cards.forEach(c=>c.style.display='none');visible.forEach(c=>{c.style.display='';document.querySelector('#listings').appendChild(c)});count.textContent=visible.length+' hirdetés';empty.style.display=visible.length?'none':'block';}
+[q,city,kind,sort].forEach(el=>el.addEventListener('input',update));
+document.querySelector('#reset').addEventListener('click',()=>{q.value='';city.value='';kind.value='';sort.value='new';update()});
+function setBlur(card,unblur){card.querySelector('.photo').classList.toggle('blurred',!unblur);card.querySelector('.blur-toggle').textContent=unblur?'Elmosás visszaállítása':'Kép megtekintése'}
+showAll.addEventListener('change',()=>cards.forEach(c=>setBlur(c,showAll.checked)));
+cards.forEach(c=>{
+ c.querySelector('.blur-toggle').addEventListener('click',()=>{let next=c.querySelector('.photo').classList.contains('blurred');setBlur(c,next);});
+ c.querySelector('.heart').addEventListener('click',e=>{let b=e.currentTarget;b.textContent=b.textContent==='♡'?'♥':'♡';b.style.color=b.textContent==='♥'?'#ff75a7':''});
+ c.querySelector('.details').addEventListener('click',()=>{document.querySelector('#modalTitle').textContent=c.querySelector('.name').textContent+' · '+c.querySelector('.age').textContent;document.querySelector('#modalText').textContent=c.dataset.desc+' Helyszín: '+c.dataset.city+'. Minta profiladat.';document.querySelector('#modal').classList.add('open')});
+});
+document.querySelector('#close').addEventListener('click',()=>document.querySelector('#modal').classList.remove('open'));
+document.querySelector('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
+update();
+</script>
+</body></html>
